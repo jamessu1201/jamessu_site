@@ -1,6 +1,6 @@
 ---
 title: "KTV 音準條不準,問題不在音高演算法"
-published: 2026-12-07
+published: 2026-10-09
 description: "自架卡拉 OK 的音準條一直對不上歌聲。在 MIR-ST500 上把幾種方法比過一輪才發現,真正的瓶頸是音符只存在於歌詞對齊到的範圍,而那只涵蓋 65% 的演唱時間。"
 tags: ["KTV", "音樂資訊檢索", "Pitch", "Side Project"]
 category: "Side Project"

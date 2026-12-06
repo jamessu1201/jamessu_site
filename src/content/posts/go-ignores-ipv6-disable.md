@@ -1,6 +1,6 @@
 ---
 title: "為什麼 Go 程式無視你關掉的 IPv6"
-published: 2026-12-07
+published: 2026-06-20
 description: "在沒有 IPv6 的 LXC 裡關掉 IPv6,Go 寫的程式還是照樣去連 IPv6 位址。GODEBUG 能救 Docker,卻救不了靜態編譯的 rclone。最後是在 DNS 層把 AAAA 記錄濾掉才解決。"
 tags: ["Homelab", "Go", "DNS", "IPv6", "rclone", "踩坑"]
 category: "Homelab"

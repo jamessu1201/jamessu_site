@@ -1,6 +1,6 @@
 ---
 title: "OpenAI SDK 被 Cloudflare WAF 擋成 403,以及自架模型冷啟動的 503"
-published: 2026-12-07
+published: 2026-07-20
 description: "從零重現 OWL 論文的 Workforce 多智能體架構時,第一個卡住的不是 agent 邏輯,而是連線:SDK 的預設 User-Agent 被 WAF 擋下,模型端點冷啟動又會回 503。順便記下這次重現的幾個設計決定。"
 tags: ["LLM", "Multi-Agent", "OpenAI SDK", "Cloudflare", "踩坑"]
 category: "LLM"

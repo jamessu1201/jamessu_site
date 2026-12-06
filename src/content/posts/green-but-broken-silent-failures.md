@@ -1,6 +1,6 @@
 ---
 title: "監控全綠,功能卻壞了三週:靜默故障與端對端自檢"
-published: 2026-12-07
+published: 2026-10-20
 description: "實驗室 LLM 平台的網路搜尋工具壞了三週,systemd、docker、blackbox 探測全部是綠的。回頭整理,我遇到的故障九成都長這樣:壞掉的時候看起來跟正常一樣。"
 tags: ["Lab", "監控", "Bash", "踩坑"]
 category: "Infra"

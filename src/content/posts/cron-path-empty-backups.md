@@ -1,6 +1,6 @@
 ---
 title: "cron 的 PATH 讓我的備份變成空檔,還有一次靜默失敗 6 週"
-published: 2026-12-07
+published: 2026-12-06
 description: "手動跑備份腳本一切正常,交給 cron 就產出 0 bytes 的檔案。後來異地備份又因為雲端容量滿了,默默失敗了 6 週。兩件事的共同點:失敗的時候沒有人知道。"
 tags: ["Homelab", "Proxmox", "cron", "備份", "踩坑"]
 category: "Homelab"

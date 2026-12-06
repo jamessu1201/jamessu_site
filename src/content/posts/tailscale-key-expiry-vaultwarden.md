@@ -1,6 +1,6 @@
 ---
 title: "Bitwarden 讀得到卻存不進去:Tailscale key 180 天過期"
-published: 2026-12-07
+published: 2026-10-26
 description: "密碼都看得到,一按儲存就跳 Failed to fetch。看起來像 client 或網路的問題,其實是伺服器那台機器的 Tailscale 身分過期,整台從 tailnet 消失了。"
 tags: ["Homelab", "Tailscale", "Vaultwarden", "踩坑"]
 category: "Homelab"

@@ -1,6 +1,6 @@
 ---
 title: "密碼怎麼存才安全"
-published: 2026-12-07
+published: 2026-05-12
 description: "從 MD5 到 Argon2id,把該不該用、為什麼、怎麼用一次說清楚。附可以直接在瀏覽器裡試的 Hash Demo。"
 tags: ["資安", "密碼", "Argon2", "筆記"]
 category: "筆記"

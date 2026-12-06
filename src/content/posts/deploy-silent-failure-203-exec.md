@@ -1,6 +1,7 @@
 ---
 title: "網站部署靜默壞了 5 週:git 檔案權限與 systemd 203/EXEC"
-published: 2026-12-07
+published: 2026-06-28
+updated: 2026-12-07
 description: "push 了五週的改動全都沒上線,我卻完全沒發現。兇手是一個 git 記成 644 的部署腳本。順便記錄後來怎麼把每次重建時的 30 秒 404 也一起修掉。"
 tags: ["Homelab", "systemd", "Git", "部署", "踩坑"]
 category: "Homelab"

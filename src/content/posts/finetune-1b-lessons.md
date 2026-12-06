@@ -1,6 +1,6 @@
 ---
 title: "微調 1B 模型把中文指令轉成無人機 JSON:11 版資料集的教訓"
-published: 2026-12-07
+published: 2026-04-14
 description: "用 QLoRA 微調 Gemma 3 1B,把中文口語指令轉成無人機的結構化 JSON。分數從 50% 推到 89.5%,大部分進步來自資料,而好幾個看起來合理的改法反而讓模型退步。"
 tags: ["LLM", "Fine-tuning", "QLoRA", "Gemma", "無人機"]
 category: "LLM"

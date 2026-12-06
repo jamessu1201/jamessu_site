@@ -1,6 +1,7 @@
 ---
 title: "GitOps 自動部署的三個坑:自我更新的腳本、單檔 bind mount、開機順序"
-published: 2026-12-07
+published: 2026-10-12
+updated: 2026-12-05
 description: "實驗室的機器靠 cron 定期 git pull 再跑更新腳本來部署。這套做法很省事,但踩了三種坑,最後的解法都一樣:不要看 git 歷史,要比對現在的狀態。"
 tags: ["Lab", "Docker", "GitOps", "踩坑"]
 category: "Infra"

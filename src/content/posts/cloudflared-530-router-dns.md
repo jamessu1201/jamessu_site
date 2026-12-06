@@ -1,6 +1,6 @@
 ---
 title: "路由器 DNS 讓 Cloudflare Tunnel 一重啟就 530"
-published: 2026-12-07
+published: 2026-12-05
 description: "同一個 DNS 問題踩了兩次:一次是升級 cloudflared,一次是主機重開機。真正的兇手是路由器,第二次則是 DHCP 偷偷把設定改回去。"
 tags: ["Homelab", "Cloudflare Tunnel", "DNS", "踩坑"]
 category: "Homelab"

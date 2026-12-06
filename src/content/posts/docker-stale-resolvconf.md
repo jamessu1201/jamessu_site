@@ -1,6 +1,6 @@
 ---
 title: "容器 DNS 全死:resolv.conf 被寫死成 127.0.0.53"
-published: 2026-12-07
+published: 2026-09-10
 description: "機器重開之後,一個模型服務的容器開始無限重啟,兩萬多次、三天都沒人發現。原因是容器建立時 docker 把主機的 DNS stub 位址烙了進去,而且 restart 修不好。"
 tags: ["Lab", "Docker", "DNS", "踩坑"]
 category: "Infra"

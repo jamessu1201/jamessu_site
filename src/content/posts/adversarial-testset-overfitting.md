@@ -1,6 +1,6 @@
 ---
 title: "主測試集 99.3%,換一份題目就露餡:用對抗測試集比較模型"
-published: 2026-12-07
+published: 2026-04-29
 description: "微調後的 Gemma 3 4B 在主測試集拿到 99.3%,換成沒見過的說法就掉了 3.3 點。我用一份 150 題的對抗測試集重新比較十幾個模型,冠軍換人了。"
 tags: ["LLM", "Evaluation", "Gemma", "量化", "無人機"]
 category: "LLM"

@@ -1,6 +1,6 @@
 ---
 title: "兩台 GB10 串起來跑大模型:vLLM 雙機起了 12 次、CX7 不是 NVLink"
-published: 2026-12-07
+published: 2026-10-14
 description: "實驗室用兩台 GB10 跑共用的 LLM。從 llama.cpp RPC 換到 vLLM tensor parallel,起了 12 次才成功,根因是一個只傳給了主節點的參數。順便整理統一記憶體的 OOM 問題與跨機的極限。"
 tags: ["Lab", "LLM", "vLLM", "GB10", "踩坑"]
 category: "Infra"
