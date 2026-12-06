@@ -43,3 +43,8 @@ public/images/notion/
 
 # Proxmox status snapshot (managed by scripts/sync-proxmox.mjs)
 src/data/services.generated.json
+
+# Atomic deploy (scripts/deploy.sh): Caddy serves ./live -> .releases/<ts>
+/live
+/.live.tmp
+/.releases/

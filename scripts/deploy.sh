@@ -44,8 +44,22 @@ if [ -f "$ROOT/.needs-build" ]; then
     # 結果是已下架文章還是會被 [...slug].astro 重新生成。
     rm -rf "$ROOT/dist" "$ROOT/node_modules/.astro"
     pnpm build
+
+    # ---- 原子切換上線(2026-12-07)----
+    # 以前 Caddy 直接 serve dist/,rebuild 時 dist 被清空 → 每 5 分鐘約 30 秒 404。
+    # 現在 Caddy serve "$ROOT/live"(symlink),build 完才把 dist 複製成新 release、一次切換 symlink。
+    # cp -al = hard link,不多佔空間;下次 rm -rf dist 不影響已發布的 release。
+    # build 失敗時 set -e 會在這之前就結束,線上維持上一版。
+    REL="$ROOT/.releases/$(date +%Y%m%d-%H%M%S)"
+    mkdir -p "$ROOT/.releases"
+    cp -al "$ROOT/dist" "$REL"
+    ln -sfn "$REL" "$ROOT/.live.tmp"
+    mv -Tf "$ROOT/.live.tmp" "$ROOT/live"
+    # 只留最近 3 個 release
+    ls -1d "$ROOT/.releases"/*/ | sort | head -n -3 | xargs -r rm -rf
+
     rm -f "$ROOT/.needs-build"
-    echo "[deploy] rebuild complete."
+    echo "[deploy] rebuild complete, live -> $REL"
 else
     echo "[deploy] no changes."
 fi
