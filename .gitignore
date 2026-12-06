@@ -39,6 +39,7 @@ src/content/posts/*.md
 # 手寫文章(非 Notion 同步;sync 腳本只清 frontmatter 有 source: notion 的檔)
 !src/content/posts/cloudflared-530-router-dns.md
 !src/content/posts/deploy-silent-failure-203-exec.md
+!src/content/posts/hash-explained.md
 !src/content/posts/adversarial-testset-overfitting.md
 !src/content/posts/aicup-solar-hotspot-ceiling.md
 !src/content/posts/cron-path-empty-backups.md
@@ -63,3 +64,5 @@ src/data/services.generated.json
 /live
 /.live.tmp
 /.releases/
+# deploy.sh 記錄上次 install 時的 lockfile 雜湊
+/.lock-installed

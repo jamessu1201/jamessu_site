@@ -1,0 +1,24 @@
+---
+import HashDemo from "@components/HashDemo.svelte";
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="Hash Demo" description="MD5 / SHA / bcrypt / Argon2id 互動演示">
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-9 py-6 relative w-full">
+			<article class="prose prose-zinc dark:prose-invert max-w-none mb-6" style="color: var(--text-strong);">
+				<h1 style="color: var(--text-strong);">Hash Demo</h1>
+				<p style="color: var(--text-strong);">
+					同時跑 MD5 / SHA-1 / SHA-256 / SHA-512 / bcrypt / Argon2id,看時間差異跟結果。
+					<strong>純前端執行</strong> — 你輸入的密碼不會送出,F12 看 Network 也看不到請求。
+				</p>
+				<p style="color: var(--text-strong);">
+					想看完整解釋(為什麼 SHA-256 不夠、Salt 在做什麼、為什麼 Argon2id 是 2026 首選)→
+					<a href="/posts/hash-explained/" style="color: var(--primary);">密碼怎麼存才安全</a>
+				</p>
+			</article>
+
+			<HashDemo client:load />
+		</div>
+	</div>
+</MainGridLayout>

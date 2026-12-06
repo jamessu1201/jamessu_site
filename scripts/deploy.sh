@@ -28,6 +28,17 @@ if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
     fi
 fi
 
+# ---- 依賴有變才安裝(2026-12-07)----
+# 以前部署不跑 pnpm install,新增套件(例如 hash-wasm)時 build 會失敗。
+# 用 lockfile 的雜湊判斷:有變才 install,沒變就跳過(秒結束)。
+LOCK_SUM="$(sha256sum "$ROOT/pnpm-lock.yaml" | cut -d' ' -f1)"
+if [ "$LOCK_SUM" != "$(cat "$ROOT/.lock-installed" 2>/dev/null)" ]; then
+    echo "[deploy] pnpm-lock.yaml 有變動,安裝依賴..."
+    pnpm install --frozen-lockfile
+    echo "$LOCK_SUM" > "$ROOT/.lock-installed"
+    touch "$ROOT/.needs-build"
+fi
+
 # 同步 Notion
 pnpm sync
 
