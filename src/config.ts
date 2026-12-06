@@ -52,10 +52,7 @@ export const navBarConfig: NavBarConfig = {
 			// 用新分頁開啟,避免離開公網域名後卡在內網 IP 回不去 + 避開 Swup 跨網域轉場
 			external: true,
 		},
-		{
-			name: "Tools",
-			url: "/tools/hash/",
-		},
+		// Tools(/tools/hash/)暫時拿掉:頁面還沒 commit,線上是 404。頁面推上去後再加回來。
 		{
 			name: "GitHub",
 			url: "https://github.com/jamessu1201",
