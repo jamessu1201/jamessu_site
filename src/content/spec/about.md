@@ -1,7 +1,7 @@
 # About / 關於我
 
 > 📄 **Resume / 簡歷：**
-> [中文 PDF](/resume/jamessu_zh.pdf) ・ [English PDF](/resume/jamessu_en.pdf)
+> [中文 PDF](/resume/jamessu_zh.pdf?v=20261207) ・ [English PDF](/resume/jamessu_en.pdf?v=20261207)
 
 ---
 
