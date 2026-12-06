@@ -1,5 +1,6 @@
 ---
 import Hero from "../components/Hero.astro";
+import HomelabStatus from "../components/HomelabStatus.astro";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 
 type Project = {
@@ -44,8 +45,8 @@ const projects: Project[] = [
             <a href="/resume/" class="see-all">See all in resume →</a>
         </div>
         <div class="featured-grid">
-            {projects.map(p => (
-                <article class="project-card">
+            {projects.map((p, i) => (
+                <article class="project-card reveal" data-tilt="8" data-reveal-delay={i * 90}>
                     <header>
                         <h3>{p.name}</h3>
                         <p class="project-period">{p.period}</p>
@@ -59,7 +60,9 @@ const projects: Project[] = [
         </div>
     </section>
 
-    <section class="card-base blog-cta mb-4 onload-animation">
+    <HomelabStatus />
+
+    <section class="card-base blog-cta mb-4 reveal">
         <div>
             <h2>Writing</h2>
             <p>技術筆記、self-hosting 紀錄、研究心得。</p>

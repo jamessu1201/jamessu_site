@@ -1,12 +1,20 @@
 ---
 import { Icon } from "astro-icon/components";
+import TypeWriter from "./motion/TypeWriter.astro";
+
+// 副標題輪播的句子,第一句是預設顯示(也是搜尋引擎看到的)
+const taglines = [
+    "作品、履歷、還有不定期寫下來的筆記跟踩坑紀錄。",
+    "在家裡的伺服器上養了一群容器。",
+    "研究、寫 code，偶爾修好自己弄壞的東西。",
+];
 ---
 
 <section class="card-base hero-card mb-4 onload-animation">
     <div class="hero-text">
         <p class="hero-greeting">Hi there 👋</p>
         <h1 class="hero-title">歡迎來到我的小角落</h1>
-        <p class="hero-sub">作品、履歷、還有不定期寫下來的筆記跟踩坑紀錄。</p>
+        <TypeWriter class="hero-sub" phrases={taglines} />
         <div class="hero-actions">
             <a href="/about/" class="hero-btn primary">
                 <Icon name="fa6-regular:circle-user" class="icon" />
@@ -67,8 +75,24 @@ import { Icon } from "astro-icon/components";
         font-size: 0.9rem;
         text-decoration: none;
         transition: all 0.15s;
+        position: relative;
+        overflow: hidden;
     }
     .hero-btn:hover { background: var(--btn-regular-bg-hover); }
+    /* 滑過按鈕時的一道反光 */
+    .hero-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+        transform: translateX(-110%);
+        transition: transform 0.5s ease;
+        pointer-events: none;
+    }
+    .hero-btn:hover::after { transform: translateX(110%); }
+    @media (prefers-reduced-motion: reduce) {
+        .hero-btn::after { display: none; }
+    }
     .hero-btn.primary { background: var(--primary); color: white; }
     .hero-btn.primary:hover { filter: brightness(1.1); }
     .hero-btn .icon { width: 1rem; height: 1rem; }

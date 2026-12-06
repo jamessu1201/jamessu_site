@@ -1,0 +1,197 @@
+---
+// 「網路節點」動態背景:節點緩慢漂移、距離夠近就連線,滑鼠靠近的節點會被吸過去並變亮。
+// variant="hero":放在 position:relative 的容器(Hero 卡片)裡填滿。
+// variant="page":固定在整個視窗最底層,當全站背景(卡片之間的空隙看得到)。
+// 顏色跟著主題色(--primary)與亮/暗模式。不在畫面內或分頁在背景時暫停;「減少動態效果」時只畫一張靜態圖。
+interface Props {
+    variant?: "hero" | "page";
+}
+const { variant = "hero" } = Astro.props;
+---
+
+<hero-network aria-hidden="true" data-variant={variant} class={variant}><canvas></canvas></hero-network>
+
+<style>
+    hero-network {
+        position: absolute;
+        inset: 0;
+        display: block;
+        pointer-events: none;
+    }
+    hero-network.hero {
+        /* 文字那側淡一點,避免干擾閱讀 */
+        mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+    }
+    hero-network.page {
+        position: fixed;
+        z-index: -1;
+        opacity: 0.55;
+    }
+    canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+</style>
+
+<script>
+    type Node = { x: number; y: number; vx: number; vy: number };
+
+    class HeroNetwork extends HTMLElement {
+        private cv!: HTMLCanvasElement;
+        private cx!: CanvasRenderingContext2D;
+        private nodes: Node[] = [];
+        private w = 0;
+        private h = 0;
+        private mouse = { x: -9999, y: -9999 };
+        private raf = 0;
+        private visible = true;
+        private color = "#4b9bd8";
+        private ro?: ResizeObserver;
+        private io?: IntersectionObserver;
+        private mo?: MutationObserver;
+        private reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        private host: HTMLElement | null = null;
+        private page = false;
+
+        connectedCallback() {
+            this.cv = this.querySelector("canvas")!;
+            this.cx = this.cv.getContext("2d")!;
+            this.page = this.dataset.variant === "page";
+            this.host = this.page ? null : this.parentElement;
+            if (this.page) window.addEventListener("pointermove", this.onMove, { passive: true });
+            this.readColor();
+            this.ro = new ResizeObserver(() => this.resize());
+            this.ro.observe(this);
+            this.io = new IntersectionObserver(([e]) => {
+                this.visible = e.isIntersecting;
+                this.loop();
+            });
+            this.io.observe(this);
+            // 主題色或亮暗模式切換時更新顏色
+            this.mo = new MutationObserver(() => {
+                this.readColor();
+                if (this.reduce.matches) this.draw();
+            });
+            this.mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+            this.host?.addEventListener("pointermove", this.onMove);
+            this.host?.addEventListener("pointerleave", this.onLeave);
+            document.addEventListener("visibilitychange", this.onVis);
+            this.reduce.addEventListener("change", this.onVis);
+        }
+
+        disconnectedCallback() {
+            cancelAnimationFrame(this.raf);
+            this.ro?.disconnect();
+            this.io?.disconnect();
+            this.mo?.disconnect();
+            this.host?.removeEventListener("pointermove", this.onMove);
+            this.host?.removeEventListener("pointerleave", this.onLeave);
+            window.removeEventListener("pointermove", this.onMove);
+            document.removeEventListener("visibilitychange", this.onVis);
+            this.reduce.removeEventListener("change", this.onVis);
+        }
+
+        private onMove = (e: PointerEvent) => {
+            const r = this.getBoundingClientRect();
+            this.mouse.x = e.clientX - r.left;
+            this.mouse.y = e.clientY - r.top;
+        };
+        private onLeave = () => {
+            this.mouse.x = this.mouse.y = -9999;
+        };
+        private onVis = () => this.loop();
+
+        private readColor() {
+            const c = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
+            if (c) this.color = c;
+        }
+
+        private resize() {
+            const r = this.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            this.w = r.width;
+            this.h = r.height;
+            this.cv.width = Math.round(r.width * dpr);
+            this.cv.height = Math.round(r.height * dpr);
+            this.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            // 節點數跟面積成正比,手機上少一點
+            const want = this.page
+                ? Math.max(30, Math.min(110, Math.round((r.width * r.height) / 16000)))
+                : Math.max(18, Math.min(70, Math.round((r.width * r.height) / 9000)));
+            while (this.nodes.length < want) {
+                this.nodes.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    vx: (Math.random() - 0.5) * 0.0008,
+                    vy: (Math.random() - 0.5) * 0.0008,
+                });
+            }
+            this.nodes.length = want;
+            this.draw();
+            this.loop();
+        }
+
+        private loop() {
+            cancelAnimationFrame(this.raf);
+            if (this.reduce.matches || !this.visible || document.hidden) return;
+            const tick = () => {
+                this.step();
+                this.draw();
+                this.raf = requestAnimationFrame(tick);
+            };
+            this.raf = requestAnimationFrame(tick);
+        }
+
+        private step() {
+            const { w, h, mouse } = this;
+            for (const p of this.nodes) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > 1) p.vx *= -1;
+                if (p.y < 0 || p.y > 1) p.vy *= -1;
+                const dx = mouse.x - p.x * w;
+                const dy = mouse.y - p.y * h;
+                const d = Math.hypot(dx, dy);
+                if (d < 140 && d > 1) {
+                    p.x += (dx / d) * 0.0005;
+                    p.y += (dy / d) * 0.0005;
+                }
+            }
+        }
+
+        private draw() {
+            const { cx, w, h, nodes, mouse } = this;
+            if (!w) return;
+            const link = Math.min(130, Math.max(90, w / 7));
+            cx.clearRect(0, 0, w, h);
+            cx.strokeStyle = this.color;
+            cx.fillStyle = this.color;
+            cx.lineWidth = 1;
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const d = Math.hypot((a.x - b.x) * w, (a.y - b.y) * h);
+                    if (d >= link) continue;
+                    cx.globalAlpha = (1 - d / link) * 0.4;
+                    cx.beginPath();
+                    cx.moveTo(a.x * w, a.y * h);
+                    cx.lineTo(b.x * w, b.y * h);
+                    cx.stroke();
+                }
+            }
+            for (const p of nodes) {
+                const near = Math.hypot(mouse.x - p.x * w, mouse.y - p.y * h) < 140;
+                cx.globalAlpha = near ? 0.95 : 0.55;
+                cx.beginPath();
+                cx.arc(p.x * w, p.y * h, near ? 3 : 2, 0, Math.PI * 2);
+                cx.fill();
+            }
+            cx.globalAlpha = 1;
+        }
+    }
+
+    if (!customElements.get("hero-network")) customElements.define("hero-network", HeroNetwork);
+</script>

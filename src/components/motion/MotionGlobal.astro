@@ -1,0 +1,116 @@
+---
+// 全站共用的動態效果(放在 Layout 裡只載入一次,Swup 換頁後也有效):
+// 1. 捲動淡入:任何元素加 class="reveal",捲進畫面時從下方浮上來。
+//    data-reveal-delay="120" 可設延遲(ms)做出一張接一張的效果。
+// 2. 卡片 3D 傾斜:任何元素加 data-tilt,滑鼠移上去會朝游標傾斜並帶反光(只在有滑鼠的裝置)。
+// 系統設定「減少動態效果」時兩者都不作用。
+---
+
+<style is:global>
+    html.motion-ok .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    html.motion-ok .reveal.revealed {
+        opacity: 1;
+        transform: none;
+    }
+    html.motion-ok .reveal.reveal-instant {
+        transition: none;
+    }
+
+    [data-tilt] {
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+    [data-tilt]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.2s;
+        background: radial-gradient(circle at var(--tilt-x, 50%) var(--tilt-y, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+    }
+    [data-tilt].tilting::after {
+        opacity: 1;
+    }
+</style>
+
+<script>
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const root = document.documentElement;
+    const syncMotion = () => root.classList.toggle("motion-ok", !reduce.matches);
+    syncMotion();
+    reduce.addEventListener("change", syncMotion);
+
+    // ---------- 捲動淡入 ----------
+    const watched = new WeakMap<Element, number>();
+    const revealIO = new IntersectionObserver(
+        (entries) => {
+            for (const e of entries) {
+                if (!e.isIntersecting) continue;
+                const el = e.target as HTMLElement;
+                // 一開始就在畫面裡的元素直接顯示,不重複播(頁面本身已有載入動畫)
+                if (performance.now() - (watched.get(el) ?? 0) < 200) {
+                    el.classList.add("reveal-instant");
+                } else {
+                    el.style.transitionDelay = `${el.dataset.revealDelay ?? 0}ms`;
+                }
+                el.classList.add("revealed");
+                revealIO.unobserve(el);
+                // 播完就拿掉 reveal 的 transition,免得拖慢之後的 hover / 傾斜
+                const done = Number(el.dataset.revealDelay ?? 0) + 700;
+                window.setTimeout(() => {
+                    el.classList.remove("reveal", "revealed", "reveal-instant");
+                    el.style.transitionDelay = "";
+                }, done);
+            }
+        },
+        { threshold: 0.12 },
+    );
+    const scan = () => {
+        for (const el of document.querySelectorAll(".reveal:not(.revealed)")) {
+            if (watched.has(el)) continue;
+            if (reduce.matches) {
+                el.classList.add("revealed");
+                continue;
+            }
+            watched.set(el, performance.now());
+            revealIO.observe(el);
+        }
+    };
+    scan();
+    // Swup 換頁會整塊替換內容,用 MutationObserver 接住新出現的元素
+    const revealMO = new MutationObserver(scan);
+    revealMO.observe(document.body, { childList: true, subtree: true });
+
+    // ---------- 卡片 3D 傾斜(事件委派,換頁不用重綁) ----------
+    let active: HTMLElement | null = null;
+    const reset = (el: HTMLElement) => {
+        el.style.transform = "";
+        el.classList.remove("tilting");
+    };
+    document.addEventListener("pointermove", (ev) => {
+        if (reduce.matches || !finePointer.matches || ev.pointerType !== "mouse") return;
+        const el = (ev.target as Element | null)?.closest?.("[data-tilt]") as HTMLElement | null;
+        if (active && active !== el) reset(active);
+        active = el;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width;
+        const y = (ev.clientY - r.top) / r.height;
+        const max = Number(el.dataset.tilt) || 8;
+        el.style.transform = `perspective(900px) rotateY(${(x - 0.5) * max}deg) rotateX(${(0.5 - y) * max}deg) translateY(-2px)`;
+        el.style.setProperty("--tilt-x", `${x * 100}%`);
+        el.style.setProperty("--tilt-y", `${y * 100}%`);
+        el.classList.add("tilting");
+    });
+    document.documentElement.addEventListener("mouseleave", () => {
+        if (active) reset(active);
+        active = null;
+    });
+</script>

@@ -1,0 +1,86 @@
+---
+// 打字機效果:輪流打出 phrases 裡的句子。
+// HTML 裡先放第一句(搜尋引擎、沒開 JS、「減少動態效果」時看到的就是這句)。
+interface Props {
+    phrases: string[];
+    class?: string;
+}
+const { phrases, class: className } = Astro.props;
+---
+
+<type-writer class={className} data-phrases={JSON.stringify(phrases)}>
+    <span class="tw-text">{phrases[0]}</span><span class="tw-caret" aria-hidden="true"></span>
+</type-writer>
+
+<style>
+    type-writer {
+        display: block;
+        min-height: 1.5em;
+    }
+    .tw-caret {
+        display: inline-block;
+        width: 2px;
+        height: 1.05em;
+        margin-left: 2px;
+        vertical-align: -0.15em;
+        background: currentColor;
+        animation: tw-blink 1s steps(1) infinite;
+    }
+    @keyframes tw-blink {
+        50% {
+            opacity: 0;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .tw-caret {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    class TypeWriter extends HTMLElement {
+        private timer = 0;
+        connectedCallback() {
+            const phrases: string[] = JSON.parse(this.dataset.phrases || "[]");
+            const out = this.querySelector(".tw-text") as HTMLElement;
+            if (!out || phrases.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            // 讀螢幕報讀器只念完整的第一句,不念逐字變化
+            this.setAttribute("aria-label", phrases[0]);
+            out.setAttribute("aria-hidden", "true");
+            let pi = 0;
+            let ci = phrases[0].length;
+            let deleting = true;
+            const tick = () => {
+                const p = phrases[pi];
+                if (deleting) {
+                    ci--;
+                    out.textContent = p.slice(0, ci);
+                    if (ci <= 0) {
+                        deleting = false;
+                        pi = (pi + 1) % phrases.length;
+                        this.timer = window.setTimeout(tick, 350);
+                        return;
+                    }
+                    this.timer = window.setTimeout(tick, 28);
+                    return;
+                }
+                const next = phrases[pi];
+                ci++;
+                out.textContent = next.slice(0, ci);
+                if (ci >= next.length) {
+                    deleting = true;
+                    this.timer = window.setTimeout(tick, 2600);
+                    return;
+                }
+                this.timer = window.setTimeout(tick, 70);
+            };
+            // 第一句已經在畫面上,先停一下再開始換
+            this.timer = window.setTimeout(tick, 3000);
+        }
+        disconnectedCallback() {
+            clearTimeout(this.timer);
+        }
+    }
+    if (!customElements.get("type-writer")) customElements.define("type-writer", TypeWriter);
+</script>

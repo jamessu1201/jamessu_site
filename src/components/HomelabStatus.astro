@@ -1,0 +1,254 @@
+---
+// 首頁的 Homelab 即時狀態卡。
+// 資料來源:/status.json —— PVE 主機上的 homelab-status-json.timer 每 5 分鐘產生、推到 CT100,
+// 由 Caddy 直接提供(不經過 build)。只含彙總數字,不含 IP / 主機名 / 服務名。
+// 讀不到資料時整張卡不顯示。開發模式(pnpm dev)讀線上那份。
+const src = import.meta.env.DEV ? "https://jamessu1201.com/status.json" : "/status.json";
+---
+
+<homelab-status data-src={src} class="card-base hs-card mb-4 reveal" hidden>
+    <div class="hs-head">
+        <span class="hs-dot" aria-hidden="true"></span>
+        <h2 class="hs-title">Homelab 運作中</h2>
+        <span class="hs-updated" data-k="updated"></span>
+    </div>
+    <div class="hs-grid">
+        <div class="hs-kpi"><div class="hs-v" data-k="cts">—</div><div class="hs-l">容器在線</div></div>
+        <div class="hs-kpi"><div class="hs-v" data-k="uptime">—</div><div class="hs-l">主機連續運作</div></div>
+        <div class="hs-kpi"><div class="hs-v" data-k="photos">—</div><div class="hs-l">照片與影片已加密備份</div></div>
+        <div class="hs-kpi"><div class="hs-v" data-k="sites">—</div><div class="hs-l">公開網站正常</div></div>
+    </div>
+    <div class="hs-spark" aria-hidden="true"><svg preserveAspectRatio="none"></svg></div>
+    <div class="hs-foot">CPU 負載(近 2 小時,每 5 分鐘一點)· 自架在家裡的 Proxmox 上</div>
+</homelab-status>
+
+<style is:global>
+    .hs-card {
+        padding: 1.5rem 2rem;
+        display: block;
+    }
+    .hs-card[hidden] {
+        display: none;
+    }
+    .hs-head {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+    .hs-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 0;
+    }
+    .hs-updated {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: var(--text-subtle);
+    }
+    .hs-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #22c55e;
+        position: relative;
+        flex: none;
+    }
+    .hs-dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: inherit;
+        animation: hs-ping 2s ease-out infinite;
+    }
+    .hs-card.is-degraded .hs-dot {
+        background: #f59e0b;
+    }
+    .hs-card.is-stale .hs-dot {
+        background: #9ca3af;
+    }
+    .hs-card.is-stale .hs-dot::after {
+        animation: none;
+    }
+    @keyframes hs-ping {
+        to {
+            transform: scale(2.8);
+            opacity: 0;
+        }
+    }
+    .hs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+        gap: 1rem;
+    }
+    .hs-kpi {
+        border-top: 1px solid var(--line-color);
+        padding-top: 0.6rem;
+    }
+    .hs-v {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-strong);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    .hs-l {
+        font-size: 0.8rem;
+        color: var(--text-subtle);
+    }
+    .hs-spark {
+        position: relative;
+        height: 56px;
+        margin-top: 1rem;
+        color: var(--primary);
+    }
+    .hs-spark svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .hs-foot {
+        font-size: 0.75rem;
+        color: var(--text-subtle);
+        margin-top: 0.4rem;
+    }
+    @media (max-width: 640px) {
+        .hs-card {
+            padding: 1.25rem;
+        }
+        .hs-v {
+            font-size: 1.25rem;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hs-dot::after {
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    type Status = {
+        updated: number;
+        boot: number;
+        cts: { running: number; total: number };
+        photos: number | null;
+        sites: { ok: number | null; total: number };
+        load: number[];
+    };
+
+    const pad = (n: number) => String(n).padStart(2, "0");
+
+    class HomelabStatus extends HTMLElement {
+        private data: Status | null = null;
+        private clock = 0;
+        private poll = 0;
+        private ro?: ResizeObserver;
+        private shownPhotos = 0;
+
+        connectedCallback() {
+            this.fetchNow();
+            this.poll = window.setInterval(() => this.fetchNow(), 60_000);
+            this.clock = window.setInterval(() => this.tick(), 1000);
+            const svg = this.querySelector(".hs-spark svg");
+            if (svg) {
+                this.ro = new ResizeObserver(() => this.spark());
+                this.ro.observe(svg);
+            }
+        }
+        disconnectedCallback() {
+            clearInterval(this.clock);
+            clearInterval(this.poll);
+            this.ro?.disconnect();
+        }
+
+        private set(k: string, v: string) {
+            const el = this.querySelector(`[data-k="${k}"]`);
+            if (el) el.textContent = v;
+        }
+
+        private async fetchNow() {
+            try {
+                const r = await fetch(this.dataset.src!, { cache: "no-store" });
+                if (!r.ok) throw new Error(String(r.status));
+                const d = (await r.json()) as Status;
+                if (typeof d.updated !== "number") throw new Error("bad data");
+                this.data = d;
+                this.render();
+                this.hidden = false;
+            } catch {
+                // 讀不到:第一次就讀不到就維持隱藏;之前讀到過就保留舊數字,等 tick 標成過期
+            }
+        }
+
+        private render() {
+            const d = this.data!;
+            this.set("cts", `${d.cts.running} / ${d.cts.total}`);
+            this.set("sites", d.sites.ok == null ? "—" : `${d.sites.ok} / ${d.sites.total}`);
+            if (d.photos != null) this.countTo(d.photos);
+            const degraded = d.cts.running < d.cts.total || (d.sites.ok != null && d.sites.ok < d.sites.total);
+            this.classList.toggle("is-degraded", degraded);
+            const title = this.querySelector(".hs-title");
+            if (title) title.textContent = degraded ? "Homelab 部分服務異常" : "Homelab 運作中";
+            this.tick();
+            this.spark();
+        }
+
+        // 照片數變動時從舊值數上去
+        private countTo(target: number) {
+            const from = this.shownPhotos || target;
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce || from === target) {
+                this.shownPhotos = target;
+                this.set("photos", target.toLocaleString("en-US"));
+                return;
+            }
+            const t0 = performance.now();
+            const step = (now: number) => {
+                const k = Math.min(1, (now - t0) / 1200);
+                const v = Math.round(from + (target - from) * (1 - (1 - k) ** 3));
+                this.set("photos", v.toLocaleString("en-US"));
+                if (k < 1) requestAnimationFrame(step);
+            };
+            this.shownPhotos = target;
+            requestAnimationFrame(step);
+        }
+
+        private tick() {
+            const d = this.data;
+            if (!d) return;
+            const now = Date.now() / 1000;
+            const s = Math.max(0, Math.floor(now - d.boot));
+            this.set(
+                "uptime",
+                `${Math.floor(s / 86400)} 天 ${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`,
+            );
+            const ago = Math.max(0, Math.round((now - d.updated) / 60));
+            const stale = ago > 15;
+            this.classList.toggle("is-stale", stale);
+            this.set("updated", stale ? `資料停在 ${ago} 分鐘前` : ago < 1 ? "剛剛更新" : `${ago} 分鐘前更新`);
+        }
+
+        private spark() {
+            const svg = this.querySelector(".hs-spark svg") as SVGSVGElement | null;
+            const pts = this.data?.load ?? [];
+            if (!svg) return;
+            const w = svg.clientWidth;
+            const h = svg.clientHeight;
+            if (!w || pts.length < 2) {
+                svg.innerHTML = "";
+                return;
+            }
+            const xy = pts.map((v, i) => [(i / (pts.length - 1)) * w, h - 4 - Math.min(1, Math.max(0, v)) * (h - 8)]);
+            const line = xy.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+            const last = xy[xy.length - 1];
+            svg.innerHTML = `<defs><linearGradient id="hs-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${line}L${w},${h}L0,${h}Z" fill="url(#hs-g)"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${(last[0] - 3).toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.5" fill="currentColor"/>`;
+        }
+    }
+
+    if (!customElements.get("homelab-status")) customElements.define("homelab-status", HomelabStatus);
+</script>
