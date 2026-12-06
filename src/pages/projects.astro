@@ -112,12 +112,12 @@ const groups: Group[] = [
                     "多功能 Discord bot:音樂播放、接 LLM 的 /ask、具名排隊系統、活躍度點數,外加 FastAPI 網頁管理後台,支援熱重載與 git 自動部署。",
             },
             {
-                name: "Lab GPU Fleet & LLM Platform",
-                period: "2026 – Present · NYCU PAIRLabs",
+                name: "實驗室 GPU 叢集管理平台",
+                period: "2026 · NYCU PAIRLabs",
                 status: "進行中",
-                tags: ["vLLM", "LiteLLM", "FastAPI", "Prometheus", "Grafana", "Loki"],
+                tags: ["FastAPI", "React", "Bash", "llama.cpp", "LiteLLM", "Prometheus", "Grafana"],
                 description:
-                    "把實驗室 8 台 GPU 機器從各自 SSH 手動管,改成網頁統一監看、push 後約 5 分鐘自動部署、log 集中保留 30 天。兩台 GB10 以 vLLM tensor parallel 串接跑共用大模型(單人約 26 tok/s,16 人同時合計約 130 tok/s),前面接 LiteLLM 統一 API 入口與用量計量。",
+                    "以 FastAPI + React 統一管理 8 台異質 GPU 伺服器,取代逐台 SSH 的手動作業,並以 Bash 自動化環境建置與自我更新部署。透過多節點 llama.cpp RPC 跨兩台 GB10 部署 230B MoE 模型,LiteLLM 提供 OpenAI 相容 API;針對「服務綠燈但功能失效」設計功能性健康檢查,找出潛伏 3 週與 3 個月的故障。",
             },
             {
                 name: "Room Presence",
