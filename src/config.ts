@@ -35,6 +35,10 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
+		{
+			name: "Projects",
+			url: "/projects/",
+		},
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{

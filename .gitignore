@@ -36,6 +36,9 @@ yarn.lock
 # Files starting with underscore are hand-written and stay tracked.
 src/content/posts/*.md
 !src/content/posts/_*.md
+# 手寫文章(非 Notion 同步;sync 腳本只清 frontmatter 有 source: notion 的檔)
+!src/content/posts/cloudflared-530-router-dns.md
+!src/content/posts/deploy-silent-failure-203-exec.md
 public/images/notion/
 
 # Sync-build marker

@@ -15,23 +15,30 @@ const projects: Project[] = [
     {
         name: "LLM Commander",
         period: "2025.09 – Present · NYCU PAIRLabs",
-        tags: ["QLoRA", "Gemma 3", "faster-whisper", "MAVLink", "Tailscale"],
+        tags: ["QLoRA", "Gemma 4", "faster-whisper", "MAVLink", "Three.js"],
         description:
-            "離線中文語音轉無人機控制端對端系統。用 QLoRA 微調 Gemma 3 把自然語言轉成 MAVLink JSON,透過 11 輪資料工程把 1B 模型準確率從 50% 推到 89.5%。",
+            "離線中文語音轉無人機控制的端對端系統。QLoRA 微調 Gemma 把自然語言轉成 MAVLink 指令:1B 模型經 11 輪資料工程從 50% 推到 89.5%,Gemma 4 E4B 在 150 題對抗測試集達 98%,並接上 3D 模擬器即時演示。",
     },
     {
-        name: "Motorcycle Voice Assistant",
-        period: "2025 · Personal",
-        tags: ["Kotlin", "FastAPI", "Whisper", "Porcupine", "Ollama"],
+        name: "Home KTV",
+        period: "2026 · Personal",
+        tags: ["FastAPI", "Forced Alignment", "Note Transcription", "GPU Worker"],
         description:
-            "行車中免持聲控播歌的 Android 語音助手,解決 Google 助理無法直接啟動 Spotify 的痛點。Porcupine 喚醒 + 動態 VAD + Tailscale 連遠端 Whisper/Ollama。",
+            "自架卡拉 OK:逐字歌詞、即時音準條、手機掃 QR 點歌。發現音準不準的主因是歌詞對齊只涵蓋 65% 的演唱時間,改用不依賴歌詞的音符模型補洞,在 MIR-ST500 上把準確率從 46% 提到 83.4%。",
     },
     {
-        name: "Pose Recognition Fitness Coach",
-        period: "2024 · CCU Capstone",
-        tags: ["Flask", "MediaPipe", "DTW", "Docker Compose"],
+        name: "Homelab",
+        period: "2026 – Present · Personal",
+        tags: ["Proxmox", "Docker", "Cloudflare Tunnel", "Tailscale", "Grafana"],
         description:
-            "即時姿態辨識健身教練系統,用 BlazePose 算 8 組關節角度 + DTW 比對動作不受速度影響。Docker Compose 容器化 5 個服務,含 JWT + Redis Session。",
+            "家裡一台 Proxmox 跑十幾個服務,這個網站也在上面。Cloudflare Tunnel 對外、Tailscale 對內,Loki + Grafana 集中日誌,age 加密異地備份,RX580 硬體轉檔 4K HDR 跑到 2.14 倍速。",
+    },
+    {
+        name: "dcbot",
+        period: "Ongoing · Personal",
+        tags: ["discord.py", "FastAPI", "LLM", "yt-dlp", "Docker"],
+        description:
+            "多功能 Discord bot:音樂播放、接 LLM 的 /ask(支援看圖與 function calling)、具名排隊系統、活躍度點數,外加 FastAPI 網頁管理後台。支援熱重載與 git 自動部署,容器化跑在 homelab 上。",
     },
 ];
 ---
@@ -42,7 +49,7 @@ const projects: Project[] = [
     <section class="card-base featured-card mb-4 onload-animation">
         <div class="featured-head">
             <h2>Featured Projects</h2>
-            <a href="/resume/" class="see-all">See all in resume →</a>
+            <a href="/projects/" class="see-all">See all projects →</a>
         </div>
         <div class="featured-grid">
             {projects.map((p, i) => (

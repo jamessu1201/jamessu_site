@@ -1,0 +1,301 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+type Item = {
+    name: string;
+    period: string;
+    status: "進行中" | "完成" | "上線中";
+    tags: string[];
+    description: string;
+    href?: string;
+};
+type Group = { id: string; title: string; intro: string; items: Item[] };
+
+// 只放可公開的內容:實驗室內部、未發表、涉及個資或第三方條款的專案刻意不列。
+const groups: Group[] = [
+    {
+        id: "research",
+        title: "Research",
+        intro: "研究方向是無人機與視覺語言模型:讓無人機看懂場景,也聽懂操作員的自然語言指令。",
+        items: [
+            {
+                name: "LLM Commander",
+                period: "2025.09 – Present · NYCU PAIRLabs",
+                status: "進行中",
+                tags: ["QLoRA", "Gemma 4", "faster-whisper", "MAVLink", "Three.js"],
+                description:
+                    "離線中文語音轉無人機控制。QLoRA 微調 Gemma 把自然語言轉成 MAVLink 指令;Gemma 4 E4B 在 150 題對抗測試集達 98%,並在同一台 GB10 上公平比較 13 個模型。已接上 3D 模擬器即時演示。",
+            },
+        ],
+    },
+    {
+        id: "ai",
+        title: "AI / LLM",
+        intro: "模型微調、agent、比賽與各種把 LLM 接進真實工作流程的嘗試。",
+        items: [
+            {
+                name: "AI CUP 2026 · 太陽能板瑕疵檢測",
+                period: "2026 · Competition",
+                status: "完成",
+                tags: ["YOLO11", "ConvNeXt", "Weight Soup", "Segmentation"],
+                description:
+                    "在可見光與熱影像中切出模組、偵測裂紋與熱點並產生根因說明。YOLO11 分割加上逐模組的熱點異常打分(兩個種子做權重 soup)與多邊形後處理,Public 最佳 0.9073(34/357)。",
+            },
+            {
+                name: "OWL Workforce 重現",
+                period: "2026 · Personal",
+                status: "完成",
+                tags: ["Multi-agent", "Python", "OpenAI-compatible API"],
+                description:
+                    "從零重現 OWL 多智能體 Workforce 論文的任務拆解與協作流程,13 個階段全部完成,89 個單元測試。",
+            },
+            {
+                name: "PC Doctor Agent",
+                period: "2026 · Personal",
+                status: "完成",
+                tags: ["Agent", "FastAPI", "Evaluation"],
+                description:
+                    "Windows 故障診斷 agent,動手修之前一定先問使用者。自建 43 題評測集比較 9 個模型,整輪評測總花費 US$2.1。",
+            },
+            {
+                name: "Motorcycle Voice Assistant",
+                period: "2025 · Personal",
+                status: "完成",
+                tags: ["Kotlin", "FastAPI", "Whisper", "Porcupine", "Ollama"],
+                description:
+                    "行車中免持聲控播歌的 Android 語音助手,解決 Google 助理無法直接啟動 Spotify 的痛點。Porcupine 喚醒 + 動態 VAD + Tailscale 連遠端 Whisper/Ollama。",
+            },
+            {
+                name: "Pose Recognition Fitness Coach",
+                period: "2024 · CCU Capstone",
+                status: "完成",
+                tags: ["Flask", "MediaPipe", "DTW", "Docker Compose"],
+                description:
+                    "即時姿態辨識健身教練系統,用 BlazePose 算 8 組關節角度 + DTW 比對動作,不受速度影響。Docker Compose 容器化 5 個服務。",
+            },
+            {
+                name: "鑑定大師",
+                period: "2026 · Toy",
+                status: "完成",
+                tags: ["Gradio", "Qwen3-VL", "Qwen3-TTS"],
+                description: "丟一張圖或一個問題,讓好幾種人格輪流發表意見,再用語音念出來的小玩具。",
+            },
+        ],
+    },
+    {
+        id: "homelab",
+        title: "Self-hosting & Hardware",
+        intro: "家裡的伺服器、實驗室的機器,以及一些接上感測器的小東西。",
+        items: [
+            {
+                name: "Homelab",
+                period: "2026 – Present · Personal",
+                status: "上線中",
+                tags: ["Proxmox", "Docker", "Cloudflare Tunnel", "Tailscale", "Loki", "Grafana"],
+                description:
+                    "一台 Proxmox 跑十幾個服務,這個網站也在上面。Cloudflare Tunnel 對外、Tailscale 對內,Loki + Grafana 集中日誌,age 加密異地備份,失敗推播通知,RX580 硬體轉檔 4K HDR 2.14 倍速。",
+            },
+            {
+                name: "Home KTV",
+                period: "2026 · Personal",
+                status: "上線中",
+                tags: ["FastAPI", "Forced Alignment", "Note Transcription", "GPU Worker"],
+                description:
+                    "自架卡拉 OK:逐字歌詞、即時音準條、手機掃 QR 點歌。音準條改用不依賴歌詞的音符模型補洞,在 MIR-ST500 上把準確率從 46% 提到 83.4%。",
+            },
+            {
+                name: "dcbot",
+                period: "Ongoing · Personal",
+                status: "上線中",
+                tags: ["discord.py", "FastAPI", "LLM", "yt-dlp", "Docker"],
+                description:
+                    "多功能 Discord bot:音樂播放、接 LLM 的 /ask、具名排隊系統、活躍度點數,外加 FastAPI 網頁管理後台,支援熱重載與 git 自動部署。",
+            },
+            {
+                name: "Lab LLM Infrastructure",
+                period: "2026 – Present · NYCU PAIRLabs",
+                status: "進行中",
+                tags: ["vLLM", "llama.cpp RPC", "LiteLLM", "Loki"],
+                description:
+                    "維護實驗室共用的 LLM 服務:兩台 GB10 串起來跑 230B 模型(21.2 tok/s),LiteLLM 統一 API 入口,集中日誌與監控。",
+            },
+            {
+                name: "Room Presence",
+                period: "2026 · Personal",
+                status: "完成",
+                tags: ["Raspberry Pi", "mmWave", "MQTT", "Home Assistant"],
+                description:
+                    "Pi 4 加 LD2410C 毫米波雷達偵測房間有沒有人,透過 MQTT 送進 Home Assistant,人一離開就自動把電腦靜音。",
+            },
+            {
+                name: "Health MCP",
+                period: "2026 · Personal",
+                status: "進行中",
+                tags: ["Kotlin", "Health Connect", "PostgreSQL", "MCP", "Grafana"],
+                description:
+                    "把手錶的健康資料經 Health Connect 存進自架的 Postgres,再包成 MCP server,讓 LLM 能直接查詢,Grafana 畫趨勢。",
+            },
+        ],
+    },
+];
+---
+
+<MainGridLayout title="Projects" description="蘇靖淵的研究與 side projects">
+    <section class="card-base pj-head mb-4 onload-animation">
+        <h1>Projects</h1>
+        <p>研究、side projects,和一些為了解決自己生活小麻煩而做的東西。踩過的坑寫在 <a href="/archive/">文章</a> 裡。</p>
+        <nav class="pj-jump">
+            {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+        </nav>
+    </section>
+
+    {groups.map((g) => (
+        <section id={g.id} class="card-base pj-group mb-4 onload-animation">
+            <h2>{g.title}</h2>
+            <p class="pj-intro">{g.intro}</p>
+            <div class="pj-grid">
+                {g.items.map((p, i) => (
+                    <article class="pj-card reveal" data-tilt="6" data-reveal-delay={(i % 3) * 90}>
+                        <header>
+                            <h3>{p.name}</h3>
+                            <span class:list={["pj-status", { live: p.status !== "完成" }]}>{p.status}</span>
+                        </header>
+                        <p class="pj-period">{p.period}</p>
+                        <p class="pj-desc">{p.description}</p>
+                        <ul class="pj-tags">
+                            {p.tags.map((t) => <li>{t}</li>)}
+                        </ul>
+                    </article>
+                ))}
+            </div>
+        </section>
+    ))}
+</MainGridLayout>
+
+<style is:global>
+    .pj-head,
+    .pj-group {
+        padding: 1.75rem 2rem;
+    }
+    .pj-group {
+        scroll-margin-top: 5rem;
+    }
+    .pj-head h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 0 0 0.4rem;
+    }
+    .pj-head p,
+    .pj-intro {
+        color: var(--text-subtle);
+        font-size: 0.95rem;
+        margin: 0;
+    }
+    .pj-head p a {
+        color: var(--primary);
+    }
+    .pj-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    .pj-jump a {
+        padding: 0.4rem 0.9rem;
+        border-radius: 9999px;
+        background: var(--btn-regular-bg);
+        color: var(--btn-content);
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: background 0.15s;
+    }
+    .pj-jump a:hover {
+        background: var(--btn-regular-bg-hover);
+    }
+    .pj-group h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 0 0 0.25rem;
+    }
+    .pj-intro {
+        margin-bottom: 1.1rem;
+    }
+    .pj-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 1rem;
+    }
+    .pj-card {
+        position: relative;
+        overflow: hidden;
+        padding: 1rem 1.1rem;
+        border-radius: 0.75rem;
+        background: var(--btn-regular-bg);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        transition: background 0.15s, transform 0.15s;
+    }
+    .pj-card:hover {
+        background: var(--btn-regular-bg-hover);
+    }
+    .pj-card header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .pj-card h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 0;
+    }
+    .pj-status {
+        flex: none;
+        font-size: 0.7rem;
+        padding: 0.1rem 0.55rem;
+        border-radius: 9999px;
+        border: 1px solid var(--line-color);
+        color: var(--text-subtle);
+        white-space: nowrap;
+    }
+    .pj-status.live {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+    .pj-period {
+        font-size: 0.8rem;
+        color: var(--text-subtle);
+        margin: 0;
+    }
+    .pj-desc {
+        font-size: 0.9rem;
+        color: var(--primary);
+        line-height: 1.55;
+        margin: 0;
+    }
+    .pj-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        list-style: none;
+        padding: 0;
+        margin: auto 0 0;
+    }
+    .pj-tags li {
+        font-size: 0.72rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 9999px;
+        border: 1px solid var(--line-color);
+        color: var(--btn-content);
+    }
+    @media (max-width: 640px) {
+        .pj-head,
+        .pj-group {
+            padding: 1.25rem;
+        }
+    }
+</style>
