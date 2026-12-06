@@ -39,6 +39,18 @@ src/content/posts/*.md
 # 手寫文章(非 Notion 同步;sync 腳本只清 frontmatter 有 source: notion 的檔)
 !src/content/posts/cloudflared-530-router-dns.md
 !src/content/posts/deploy-silent-failure-203-exec.md
+!src/content/posts/adversarial-testset-overfitting.md
+!src/content/posts/aicup-solar-hotspot-ceiling.md
+!src/content/posts/cron-path-empty-backups.md
+!src/content/posts/docker-stale-resolvconf.md
+!src/content/posts/finetune-1b-lessons.md
+!src/content/posts/go-ignores-ipv6-disable.md
+!src/content/posts/green-but-broken-silent-failures.md
+!src/content/posts/ktv-pitch-bars-not-the-algorithm.md
+!src/content/posts/openai-sdk-blocked-by-cloudflare-waf.md
+!src/content/posts/self-updating-deploy-scripts.md
+!src/content/posts/tailscale-key-expiry-vaultwarden.md
+!src/content/posts/two-gb10-vllm-tensor-parallel.md
 public/images/notion/
 
 # Sync-build marker
