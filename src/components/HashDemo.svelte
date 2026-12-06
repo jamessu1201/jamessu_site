@@ -29,7 +29,7 @@ const algoMeta = {
 		name: "SHA-256",
 		year: 2001,
 		safety: "fast",
-		note: "本身沒問題,但 **不適合存密碼** — 太快,GPU 暴力可破解。",
+		note: "本身沒問題,但不適合存密碼 — 太快,GPU 暴力可破解。",
 	},
 	sha512: {
 		name: "SHA-512",
@@ -194,15 +194,17 @@ async function runArgon2() {
 	}
 }
 
-let debounceTimer: ReturnType<typeof setTimeout> | undefined;
-function debounced(fn: () => void, ms = 250) {
-	clearTimeout(debounceTimer);
-	debounceTimer = setTimeout(fn, ms);
+// 每種觸發各自一個計時器。原本共用一個,載入時最後一個 effect 會把前面的取消掉,
+// 導致快速 hash 一開始不會算(要等使用者打字才出現)。
+const debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();
+function debounced(key: string, fn: () => void, ms = 250) {
+	clearTimeout(debounceTimers.get(key));
+	debounceTimers.set(key, setTimeout(fn, ms));
 }
 
 $effect(() => {
 	void password;
-	debounced(() => {
+	debounced("password", () => {
 		runFastHashes();
 		runBcrypt();
 		runArgon2();
@@ -211,7 +213,7 @@ $effect(() => {
 
 $effect(() => {
 	void salt;
-	debounced(() => {
+	debounced("salt", () => {
 		runBcrypt();
 		runArgon2();
 	});
@@ -219,13 +221,13 @@ $effect(() => {
 
 $effect(() => {
 	void bcryptCost;
-	debounced(() => runBcrypt(), 150);
+	debounced("bcrypt", () => runBcrypt(), 150);
 });
 
 $effect(() => {
 	void argon2Iter;
 	void argon2Mem;
-	debounced(() => runArgon2(), 150);
+	debounced("argon2", () => runArgon2(), 150);
 });
 
 onMount(() => {
