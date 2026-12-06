@@ -8,7 +8,7 @@ import MainGridLayout from "../layouts/MainGridLayout.astro";
             <div class="resume-root">
                 <header class="resume-header">
                     <div class="resume-title">
-                        <h1 class="zh-only">蘇靖淵</h1>
+                        <h1 class="zh-only">蘇靖淵 Ching-Yuan Su</h1>
                         <h1 class="en-only">Ching-Yuan Su</h1>
                         <p class="resume-meta">
                             <a href="mailto:joan3825ms55@gmail.com">joan3825ms55@gmail.com</a>
@@ -32,115 +32,111 @@ import MainGridLayout from "../layouts/MainGridLayout.astro";
                     </div>
                 </header>
 
-                <!-- =============== 中文版 =============== -->
+                <!-- =============== 中文版(來源:resume-src/resume/latex/resume_zh.tex 通用版)=============== -->
                 <section data-lang-section="zh" class="resume-body">
                     <h2>學歷</h2>
                     <div class="entry">
                         <div class="entry-head">
                             <div>
-                                <strong>國立陽明交通大學(NYCU)</strong>
-                                <div class="entry-sub">碩士,智能系統研究所 | PAIRLabs | 指導教授:曾煜棋 | GPA:4.24/4.3</div>
+                                <strong>國立陽明交通大學 智能系統研究所 碩士</strong>
+                                <div class="entry-sub">PAIRLabs | 指導教授：曾煜棋 教授 | GPA 4.24/4.3</div>
                             </div>
-                            <div class="entry-time">
-                                <div>2025.09 – 至今</div>
-                                <div>新竹</div>
-                            </div>
+                            <div class="entry-time"><div>2025/09 – 至今</div><div>新竹</div></div>
                         </div>
                         <ul>
-                            <li>學研計畫:LLM Commander — 離線中文語音轉無人機控制端對端系統</li>
+                            <li>連續兩學期獲書卷獎（碩一上、碩一下）</li>
                         </ul>
                     </div>
                     <div class="entry">
                         <div class="entry-head">
                             <div>
-                                <strong>國立中正大學(CCU)</strong>
-                                <div class="entry-sub">學士,資訊工程學系 | GPA 3.75/4.3 | 多益 855 分</div>
+                                <strong>國立中正大學 資訊工程學系 學士</strong>
+                                <div class="entry-sub">GPA 3.75/4.3 | TOEIC 855</div>
                             </div>
-                            <div class="entry-time">
-                                <div>2021.09 – 2025.06</div>
-                                <div>嘉義</div>
-                            </div>
+                            <div class="entry-time"><div>2021/09 – 2025/06</div><div>嘉義</div></div>
                         </div>
                         <ul>
-                            <li>系學生會長(2022–2023):統合各部門運作,管理幹部團隊,主導系迎新等大型活動</li>
+                            <li>資工系學會會長（2022–2023）：帶領系學會幹部團隊，主辦全系大型活動</li>
                         </ul>
                     </div>
-
-                    <h2>技術能力</h2>
+                    <h2>專業技能</h2>
                     <ul class="skills">
-                        <li><strong>程式語言:</strong>Python、Kotlin、JavaScript、PHP、SQL</li>
-                        <li><strong>框架與函式庫:</strong>Flask、FastAPI、Flask-SocketIO、OpenCV、NumPy、Gradio</li>
-                        <li><strong>AI / 機器學習:</strong>MediaPipe、Whisper(faster-whisper)、QLoRA、PEFT、Ollama、Gemma、Hugging Face Transformers</li>
-                        <li><strong>基礎設施:</strong>Docker、Docker Compose、Redis、MariaDB、Git、Tailscale VPN、Cloudflare Tunnel</li>
-                        <li><strong>其他:</strong>MAVLink、Socket.IO、WebSocket</li>
+                        <li><strong>程式語言：</strong>Python, Bash, Kotlin, JavaScript, PHP, SQL</li>
+                        <li><strong>框架與函式庫：</strong>FastAPI, Flask, Flask-SocketIO, React, Playwright, Flet, OpenCV, NumPy, Gradio, MAVLink, Socket.IO, WebSocket</li>
+                        <li><strong>AI / ML：</strong>PyTorch, LeRobot, Knowledge Distillation, QLoRA, PEFT, vLLM, llama.cpp, LiteLLM, Hugging Face Transformers, Whisper (faster-whisper), Ollama, Gemma, MediaPipe</li>
+                        <li><strong>基礎建設與監控：</strong>Docker, Docker Compose, Prometheus, Grafana, Traefik, Proxmox, Redis, MariaDB, SQLite, Git, Tailscale, Cloudflare Tunnel }</li>
                     </ul>
-
-                    <h2>研究</h2>
+                    <h2>工作經歷</h2>
                     <div class="entry">
                         <div class="entry-head">
                             <div>
-                                <strong>無人機語音控制與 LLM 決策系統(LLM Commander)</strong>
-                                <div class="entry-sub">人工智慧普適研究中心(PAIRLabs),NYCU</div>
+                                <strong>AI/ML 工程師實習生</strong>
+                                <div class="entry-sub">台灣積體電路製造股份有限公司（TSMC）資訊技術 BSID 處 BIAP 部</div>
                             </div>
-                            <div class="entry-time">
-                                <div>2025.09 – 至今</div>
-                                <div>新竹</div>
-                            </div>
+                            <div class="entry-time"><div>2026/07 – 2026/08</div><div>新竹</div></div>
                         </div>
                         <ul>
-                            <li>以 QLoRA 微調 Gemma 3(1B/4B),訓練模型將中文自然語言指令轉換為 MAVLink 結構化 JSON;透過 11 輪精準資料工程將 1B 模型準確率從 50% 提升至 89.5%</li>
-                            <li>部署多模式 faster-Whisper ASR 伺服器並設計領域專用術語修正表;透過 Tailscale 將 ASR 推論(RTX 3090)與 LLM 推論(RTX 4090)分散至不同機器,實現完全離線的端對端流程</li>
+                            <li>運用知識蒸餾（Knowledge Distillation）將大型 teacher 模型能力轉移至輕量 student 模型，降低內部 AI 應用的推論成本</li>
                         </ul>
                     </div>
-
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>網頁開發工讀生</strong>
+                                <div class="entry-sub">國立中正大學計算機中心／雲嘉區域網路中心（YCRC）</div>
+                            </div>
+                            <div class="entry-time"><div>2022/09 – 2025/06</div><div>嘉義</div></div>
+                        </div>
+                        <ul>
+                            <li>主導約 100 支 PHP 檔案的 WCAG 2.1 無障礙改版：將 CSS 單位由 px 重構為 rem/em，並加入 ARIA 屬性與鍵盤導覽，使網站通過無障礙檢測</li>
+                        </ul>
+                    </div>
+                    <h2>研究經歷</h2>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>機器人 Latent Action 模型的人類影片資料清理與訓練（產學合作計畫）</strong>
+                                <div class="entry-sub">國立陽明交通大學 PAIRLabs</div>
+                            </div>
+                            <div class="entry-time"><div>2026/11 – 至今</div><div>新竹</div></div>
+                        </div>
+                        <ul>
+                            <li>為機器手臂的 latent action 模型（LaWAM）建立人類影片的清理與轉換流程：將 6,551 段、102 萬幀的雙手操作影片轉為 LeRobot v3，並以動作捕捉的相機姿態與 ORB + RANSAC 逐樣本標記鏡頭運動與靜止</li>
+                            <li>於 2 張 RTX 3090 以 8 組設定對照微調，並以配對 bootstrap 評估：訓練過的視角預測增益提升（第一人稱 0.134 → 0.172），合併兩種視角訓練僅損失 0.003–0.005</li>
+                            <li>以量測的相機姿態檢驗模型：發現 latent action 可線性判別鏡頭是否移動（AUC 0.96），且以清理後資料微調無法消除</li>
+                        </ul>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>無人機語音控制與 LLM 決策系統（LLM Commander）</strong>
+                                <div class="entry-sub">國立陽明交通大學 PAIRLabs</div>
+                            </div>
+                            <div class="entry-time"><div>2025/09 – 至今</div><div>新竹</div></div>
+                        </div>
+                        <ul>
+                            <li>以 QLoRA 微調 Gemma 3（1B/4B），將中文自然語言指令轉換為 MAVLink 結構化 JSON；經 11 輪針對性調整資料集，將 1B 模型準確率由 50% 提升至 89.5%</li>
+                            <li>部署多模式 faster-Whisper 語音辨識伺服器並建立領域校正表；透過 Tailscale 將 ASR（RTX 3090）與 LLM 推論（RTX 4090）分散於不同機器，建立完全離線的語音控制流程</li>
+                        </ul>
+                    </div>
                     <h2>專案</h2>
                     <div class="entry">
                         <div class="entry-head">
                             <div>
-                                <strong>機車語音助手</strong>
-                                <div class="entry-sub">Kotlin (Android), FastAPI, Whisper, Porcupine, Ollama, Spotify API</div>
+                                <strong>實驗室 GPU 叢集管理平台</strong>
+                                <div class="entry-sub">FastAPI, React, Bash, vLLM, llama.cpp, LiteLLM, Prometheus, Grafana</div>
                             </div>
-                            <div class="entry-time"><div>2025</div></div>
+                            <div class="entry-time"><div>2026</div></div>
                         </div>
                         <ul>
-                            <li>自行設計並開發完整 Android 語音助手,解決 Google 助理無法直接語音啟動 Spotify 播放的痛點,支援行車中免持聲控播歌與開啟 App</li>
-                            <li>整合 Porcupine 喚醒詞引擎實現低功耗待機、動態 VAD 適應噪音環境,並以 FastAPI Gateway Server 串接遠端 Whisper ASR + Ollama LLM 後端(透過 Tailscale VPN)</li>
-                        </ul>
-                    </div>
-                    <div class="entry">
-                        <div class="entry-head">
-                            <div>
-                                <strong>姿態辨識健身教練系統(畢業專題)</strong>
-                                <div class="entry-sub">Flask, MediaPipe, DTW, MariaDB, Docker</div>
-                            </div>
-                            <div class="entry-time"><div>2024</div></div>
-                        </div>
-                        <ul>
-                            <li>主導後端開發,以 MediaPipe BlazePose 即時計算 8 組關節角度,並用動態時間規整(DTW)比對使用者與教練動作,不受動作速度差異影響</li>
-                            <li>以 Docker Compose 容器化 5 個服務(Flask、MariaDB、Redis、RQ Worker、Cloudflare Tunnel),實作 JWT 驗證、bcrypt 密碼雜湊與 Redis Session 管理</li>
-                        </ul>
-                    </div>
-
-                    <h2>經歷</h2>
-                    <div class="entry">
-                        <div class="entry-head">
-                            <div>
-                                <strong>網站開發實習生</strong>
-                                <div class="entry-sub">中正大學資訊處/雲嘉區域網路中心(YCRC)</div>
-                            </div>
-                            <div class="entry-time">
-                                <div>2022.09 – 2025.06</div>
-                                <div>嘉義</div>
-                            </div>
-                        </div>
-                        <ul>
-                            <li>主導網站 WCAG 2.1 無障礙改造,跨 ∼100 個 PHP 檔案重構 CSS 架構(px → rem/em)並實作 ARIA 屬性與鍵盤導覽,使網站通過無障礙標準檢測</li>
-                            <li>獨立開發 PHP 年報管理系統,整合 CKEditor 與 wkhtmltopdf,支援 PDF/HTML/Word 一鍵匯出;同時維護華文哲學百科網站(科技部補助計畫)</li>
+                            <li>以 FastAPI + React 建置集中式管理平台，統一管理 8 台異質 GPU 伺服器，取代逐台 SSH 的手動作業；以 4,000+ 行 Bash 自動化環境建置、自我更新部署與叢集維運</li>
+                            <li>透過多節點 llama.cpp RPC 部署 230B MoE 模型（151 GB GGUF），經 200GbE RoCE 跨兩台 GB10 做 layer split；以 LiteLLM gateway 提供 OpenAI 相容 API，支援 per-key 預算與速率限制</li>
+                            <li>針對「服務綠燈但功能失效」的隱性故障設計功能性健康檢查，找出 systemd／Docker／HTTP 檢查皆未發現、分別潛伏 3 週與 3 個月的故障；以 Prometheus、Grafana 監控並透過 Discord 發送警示</li>
                         </ul>
                     </div>
                 </section>
 
-                <!-- =============== English version =============== -->
+                <!-- =============== English version (source: resume_en.tex, general) =============== -->
                 <section data-lang-section="en" class="resume-body hidden">
                     <h2>Education</h2>
                     <div class="entry">
@@ -149,13 +145,10 @@ import MainGridLayout from "../layouts/MainGridLayout.astro";
                                 <strong>National Yang Ming Chiao Tung University (NYCU)</strong>
                                 <div class="entry-sub">M.S., Institute of Intelligent Systems | PAIRLabs | Advisor: Prof. Yu-Chee Tseng | GPA: 4.24/4.3</div>
                             </div>
-                            <div class="entry-time">
-                                <div>Sep. 2025 – Present</div>
-                                <div>Hsinchu, Taiwan</div>
-                            </div>
+                            <div class="entry-time"><div>Sep. 2025 – Present</div><div>Hsinchu, Taiwan</div></div>
                         </div>
                         <ul>
-                            <li>Research: LLM Commander — Offline Chinese voice-to-UAV control system</li>
+                            <li>Academic Excellence Award, two consecutive semesters (Fall 2025, Spring 2026)</li>
                         </ul>
                     </div>
                     <div class="entry">
@@ -164,86 +157,85 @@ import MainGridLayout from "../layouts/MainGridLayout.astro";
                                 <strong>National Chung Cheng University (CCU)</strong>
                                 <div class="entry-sub">B.S., Dept. of Computer Science and Information Engineering | GPA 3.75/4.3 | TOEIC 855</div>
                             </div>
-                            <div class="entry-time">
-                                <div>Sep. 2021 – Jun. 2025</div>
-                                <div>Chiayi, Taiwan</div>
-                            </div>
+                            <div class="entry-time"><div>Sep. 2021 – Jun. 2025</div><div>Chiayi, Taiwan</div></div>
                         </div>
                         <ul>
-                            <li>Department Student Association President (2022–2023): Led a team of student officers and directed large-scale department events</li>
+                            <li>Department Student Association President (2022–2023): led student officers and department-wide events</li>
                         </ul>
                     </div>
-
                     <h2>Technical Skills</h2>
                     <ul class="skills">
-                        <li><strong>Languages:</strong> Python, Kotlin, JavaScript, PHP, SQL</li>
-                        <li><strong>Frameworks &amp; Libraries:</strong> Flask, FastAPI, Flask-SocketIO, OpenCV, NumPy, Gradio</li>
-                        <li><strong>AI / ML:</strong> MediaPipe, Whisper (faster-whisper), QLoRA, PEFT, Ollama, Gemma, Hugging Face Transformers</li>
-                        <li><strong>Infrastructure:</strong> Docker, Docker Compose, Redis, MariaDB, Git, Tailscale VPN, Cloudflare Tunnel</li>
-                        <li><strong>Other:</strong> MAVLink, Socket.IO, WebSocket</li>
+                        <li><strong>Languages:</strong> Python, Bash, Kotlin, JavaScript, PHP, SQL</li>
+                        <li><strong>Frameworks &amp; Libraries:</strong> FastAPI, Flask, Flask-SocketIO, React, Playwright, Flet, OpenCV, NumPy, Gradio, MAVLink, Socket.IO, WebSocket</li>
+                        <li><strong>AI / ML:</strong> PyTorch, LeRobot, Knowledge Distillation, QLoRA, PEFT, vLLM, llama.cpp, LiteLLM, Hugging Face Transformers, Whisper (faster-whisper), Ollama, Gemma, MediaPipe</li>
+                        <li><strong>Infrastructure &amp; Observability:</strong> Docker, Docker Compose, Prometheus, Grafana, Traefik, Proxmox, Redis, MariaDB, SQLite, Git, Tailscale, Cloudflare Tunnel }</li>
                     </ul>
-
-                    <h2>Research</h2>
-                    <div class="entry">
-                        <div class="entry-head">
-                            <div>
-                                <strong>UAV Voice Control and LLM Decision System (LLM Commander)</strong>
-                                <div class="entry-sub">Pervasive AI Research Labs (PAIRLabs), NYCU</div>
-                            </div>
-                            <div class="entry-time">
-                                <div>Sep. 2025 – Present</div>
-                                <div>Hsinchu, Taiwan</div>
-                            </div>
-                        </div>
-                        <ul>
-                            <li>Applied QLoRA to fine-tune Gemma 3 (1B/4B) for translating Chinese natural language into MAVLink structured JSON; drove 1B model accuracy from 50% to 89.5% through 11 rounds of targeted dataset engineering</li>
-                            <li>Deployed a multi-mode faster-Whisper ASR server with domain-specific correction tables; distributed ASR (RTX 3090) and LLM inference (RTX 4090) across machines via Tailscale for a fully offline pipeline</li>
-                        </ul>
-                    </div>
-
-                    <h2>Projects</h2>
-                    <div class="entry">
-                        <div class="entry-head">
-                            <div>
-                                <strong>Motorcycle Voice Assistant</strong>
-                                <div class="entry-sub">Kotlin (Android), FastAPI, Whisper, Porcupine, Ollama, Spotify API</div>
-                            </div>
-                            <div class="entry-time"><div>2025</div></div>
-                        </div>
-                        <ul>
-                            <li>Designed and built an end-to-end Android voice assistant enabling hands-free Spotify control and app launching while riding, addressing a gap where Google Assistant could not directly trigger Spotify playback</li>
-                            <li>Implemented Porcupine wake-word detection for low-power standby, dynamic VAD for noisy environments, and a FastAPI Gateway Server connecting to a remote Whisper ASR + Ollama LLM backend via Tailscale VPN</li>
-                        </ul>
-                    </div>
-                    <div class="entry">
-                        <div class="entry-head">
-                            <div>
-                                <strong>Pose Recognition Fitness Coach (Capstone Project)</strong>
-                                <div class="entry-sub">Flask, MediaPipe, DTW, MariaDB, Docker</div>
-                            </div>
-                            <div class="entry-time"><div>2024</div></div>
-                        </div>
-                        <ul>
-                            <li>Led backend development of a real-time fitness coaching web app; used MediaPipe BlazePose to compute 8 joint angles per frame and DTW to compare user movements against instructor video regardless of speed differences</li>
-                            <li>Containerized 5 services with Docker Compose (Flask, MariaDB, Redis, RQ Worker, Cloudflare Tunnel); implemented JWT auth, bcrypt password hashing, and Redis-backed session management</li>
-                        </ul>
-                    </div>
-
                     <h2>Experience</h2>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>AI/ML Engineer Intern</strong>
+                                <div class="entry-sub">Taiwan Semiconductor Manufacturing Company (TSMC) — IT, BSID Division, BIAP Department</div>
+                            </div>
+                            <div class="entry-time"><div>Jul. 2026 – Aug. 2026</div><div>Hsinchu, Taiwan</div></div>
+                        </div>
+                        <ul>
+                            <li>Applied knowledge distillation to transfer capabilities from a large teacher model to a compact student model, reducing inference cost for internal AI applications</li>
+                        </ul>
+                    </div>
                     <div class="entry">
                         <div class="entry-head">
                             <div>
                                 <strong>Web Development Intern</strong>
                                 <div class="entry-sub">CCU Computer Center / Yunlin-Chiayi Regional Network Center (YCRC)</div>
                             </div>
-                            <div class="entry-time">
-                                <div>Sep. 2022 – Jun. 2025</div>
-                                <div>Chiayi, Taiwan</div>
-                            </div>
+                            <div class="entry-time"><div>Sep. 2022 – Jun. 2025</div><div>Chiayi, Taiwan</div></div>
                         </div>
                         <ul>
-                            <li>Led a WCAG 2.1 accessibility overhaul across ∼100 PHP files, refactoring CSS (px → rem/em) and implementing ARIA attributes and keyboard navigation, enabling the site to pass compliance audits</li>
-                            <li>Developed a PHP annual report system with CKEditor and wkhtmltopdf supporting one-click PDF/HTML/Word export; maintained the Encyclopedia of Chinese Philosophy platform (Ministry of Science and Technology funded)</li>
+                            <li>Led a WCAG 2.1 accessibility overhaul across ~100 PHP files (rem/em units, ARIA, keyboard navigation) to pass compliance audits</li>
+                        </ul>
+                    </div>
+                    <h2>Research</h2>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>Human-Video Data Curation for Robot Latent Action Models</strong>
+                                <div class="entry-sub">Industry–Academia Collaboration Project, Pervasive AI Research Labs (PAIRLabs), NYCU</div>
+                            </div>
+                            <div class="entry-time"><div>Nov. 2026 – Present</div><div>Hsinchu, Taiwan</div></div>
+                        </div>
+                        <ul>
+                            <li>Built a human-video curation pipeline for a robot latent action model (LaWAM): converted 6,551 manipulation clips (1.02M frames) to LeRobot v3 and flagged camera-motion and static frame pairs using mocap camera poses and ORB + RANSAC</li>
+                            <li>Ran 8 controlled fine-tuning runs on 2× RTX 3090 with paired-bootstrap evaluation; prediction gain on trained views rose (egocentric 0.134 → 0.172) while joint multi-view training cost only 0.003–0.005</li>
+                            <li>Showed with ground-truth camera poses that the model&#x27;s latent actions linearly predict camera motion (AUC 0.96) and that fine-tuning on filtered data does not remove it</li>
+                        </ul>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>UAV Voice Control and LLM Decision System (LLM Commander)</strong>
+                                <div class="entry-sub">Pervasive AI Research Labs (PAIRLabs), NYCU</div>
+                            </div>
+                            <div class="entry-time"><div>Sep. 2025 – Present</div><div>Hsinchu, Taiwan</div></div>
+                        </div>
+                        <ul>
+                            <li>Applied QLoRA to fine-tune Gemma 3 (1B/4B) for translating Chinese natural language into MAVLink structured JSON; drove 1B model accuracy from 50% to 89.5% through 11 rounds of targeted dataset engineering</li>
+                            <li>Deployed a multi-mode faster-Whisper ASR server with domain-specific correction tables; distributed ASR (RTX 3090) and LLM inference (RTX 4090) across machines via Tailscale for a fully offline pipeline</li>
+                        </ul>
+                    </div>
+                    <h2>Projects</h2>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <div>
+                                <strong>Lab GPU Cluster Management Platform</strong>
+                                <div class="entry-sub">FastAPI, React, Bash, vLLM, llama.cpp, LiteLLM, Prometheus, Grafana</div>
+                            </div>
+                            <div class="entry-time"><div>2026</div></div>
+                        </div>
+                        <ul>
+                            <li>Built a FastAPI + React platform managing 8 heterogeneous GPU servers, replacing per-host SSH work; automated bootstrap, self-updating deployment, and fleet operations with 4,000+ lines of Bash</li>
+                            <li>Served a 230B MoE model (151 GB GGUF) via multi-node llama.cpp RPC, layer-split across two GB10 nodes over 200GbE RoCE; LiteLLM gateway exposes an OpenAI-compatible API with per-key budgets and rate limits</li>
+                            <li>Designed functional health probes for “green but broken” failures missed by systemd/Docker/HTTP checks, uncovering faults latent for 3 weeks and 3 months; monitored with Prometheus, Grafana, and Discord alerts</li>
                         </ul>
                     </div>
                 </section>
